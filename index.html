@@ -1,0 +1,3142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Speed Champions — Auto Tuning & Repair</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Inter,Arial,sans-serif;
+    background:#07070a;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+button,
+a{
+    font-family:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+a{
+    color:inherit;
+    text-decoration:none;
+}
+
+
+/* =========================
+   VARIABLES
+========================= */
+
+:root{
+    --red:#ff2947;
+    --blue:#4777ff;
+    --purple:#8a4dff;
+
+    --bg:#07070a;
+    --card:#101015;
+    --border:rgba(255,255,255,.1);
+
+    --muted:#8b8b96;
+}
+
+
+/* =========================
+   BACKGROUND
+========================= */
+
+.background{
+    position:fixed;
+    inset:0;
+    z-index:-10;
+    overflow:hidden;
+    pointer-events:none;
+}
+
+.glow{
+    position:absolute;
+    width:500px;
+    height:500px;
+    border-radius:50%;
+    filter:blur(120px);
+    opacity:.18;
+}
+
+.glow.red{
+    background:var(--red);
+    top:-250px;
+    left:-180px;
+}
+
+.glow.blue{
+    background:var(--blue);
+    right:-220px;
+    top:35%;
+}
+
+.glow.purple{
+    background:var(--purple);
+    left:30%;
+    bottom:-300px;
+}
+
+.grid{
+    position:absolute;
+    inset:0;
+    opacity:.09;
+
+    background-image:
+        linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+
+    background-size:70px 70px;
+}
+
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container{
+    width:min(1180px,calc(100% - 36px));
+    margin:auto;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+header{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+
+    z-index:2000;
+
+    padding:22px 0;
+
+    transition:.35s;
+}
+
+header.scrolled{
+    background:rgba(7,7,10,.78);
+    backdrop-filter:blur(20px);
+
+    border-bottom:1px solid var(--border);
+
+    padding:15px 0;
+}
+
+.header-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo{
+    font-size:19px;
+    font-weight:900;
+    letter-spacing:2px;
+}
+
+.logo span{
+    color:var(--red);
+}
+
+.header-right{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.book-btn{
+    padding:12px 18px;
+
+    border:1px solid rgba(255,255,255,.25);
+
+    background:rgba(255,255,255,.05);
+
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:1px;
+
+    transition:.3s;
+}
+
+.book-btn:hover{
+    background:white;
+    color:black;
+    transform:translateY(-2px);
+}
+
+.menu-button{
+    width:46px;
+    height:46px;
+
+    display:grid;
+    place-items:center;
+
+    background:rgba(255,255,255,.06);
+
+    border:1px solid var(--border);
+
+    color:white;
+
+    font-size:22px;
+
+    transition:.3s;
+}
+
+.menu-button:hover{
+    background:var(--red);
+    border-color:var(--red);
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+    min-height:100vh;
+
+    position:relative;
+
+    display:flex;
+    align-items:center;
+
+    overflow:hidden;
+}
+
+.hero-bg{
+    position:absolute;
+    inset:0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(5,5,7,.98) 0%,
+            rgba(5,5,7,.78) 40%,
+            rgba(5,5,7,.28) 100%
+        ),
+        url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2200&q=90")
+        center/cover;
+
+    z-index:-2;
+
+    transform:scale(1.03);
+}
+
+.hero-content{
+    padding-top:80px;
+
+    max-width:800px;
+
+    animation:heroIn 1s ease;
+}
+
+.hero-label{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+
+    color:#aaa;
+
+    font-size:10px;
+    letter-spacing:4px;
+
+    text-transform:uppercase;
+
+    margin-bottom:25px;
+}
+
+.hero-label i{
+    width:8px;
+    height:8px;
+
+    border-radius:50%;
+
+    background:var(--red);
+
+    box-shadow:0 0 20px var(--red);
+}
+
+.hero h1{
+    font-size:clamp(65px,12vw,145px);
+
+    line-height:.78;
+
+    letter-spacing:-9px;
+
+    font-weight:900;
+}
+
+.hero h1 span{
+    color:var(--red);
+}
+
+.hero-description{
+    max-width:620px;
+
+    margin-top:35px;
+
+    color:#d0d0d5;
+
+    font-size:18px;
+
+    line-height:1.7;
+}
+
+.hero-description b{
+    color:white;
+}
+
+.hero-actions{
+    display:flex;
+    gap:12px;
+
+    margin-top:35px;
+
+    flex-wrap:wrap;
+}
+
+.btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:16px 24px;
+
+    border:1px solid white;
+
+    font-size:11px;
+    font-weight:800;
+
+    letter-spacing:.5px;
+
+    transition:.3s;
+}
+
+.btn-primary{
+    background:white;
+    color:#000;
+}
+
+.btn-primary:hover{
+    transform:translateY(-4px);
+    box-shadow:0 20px 50px rgba(255,255,255,.12);
+}
+
+.btn-dark{
+    background:rgba(255,255,255,.05);
+    border-color:rgba(255,255,255,.2);
+}
+
+.btn-dark:hover{
+    background:var(--red);
+    border-color:var(--red);
+    transform:translateY(-4px);
+}
+
+.hero-stat{
+    position:absolute;
+
+    right:4%;
+    bottom:70px;
+
+    padding:20px 24px;
+
+    background:rgba(10,10,13,.65);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid var(--border);
+
+    min-width:190px;
+}
+
+.hero-stat small{
+    color:#777;
+    font-size:9px;
+    letter-spacing:2px;
+}
+
+.hero-stat strong{
+    display:block;
+
+    margin-top:8px;
+
+    font-size:20px;
+}
+
+.scroll{
+    position:absolute;
+    left:18px;
+    bottom:30px;
+
+    color:#777;
+
+    font-size:9px;
+    letter-spacing:4px;
+}
+
+@keyframes heroIn{
+    from{
+        opacity:0;
+        transform:translateY(35px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+
+/* =========================
+   SECTIONS
+========================= */
+
+section{
+    padding:115px 0;
+}
+
+.section-label{
+    color:#666;
+
+    font-size:10px;
+
+    letter-spacing:4px;
+
+    margin-bottom:15px;
+}
+
+.section-header{
+    display:flex;
+    align-items:end;
+    justify-content:space-between;
+
+    gap:30px;
+
+    margin-bottom:45px;
+}
+
+h2{
+    font-size:clamp(40px,6vw,75px);
+
+    line-height:.9;
+
+    letter-spacing:-4px;
+}
+
+.section-description{
+    max-width:400px;
+
+    color:#777;
+
+    font-size:13px;
+
+    line-height:1.8;
+}
+
+
+/* =========================
+   SERVICES
+========================= */
+
+.services{
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:12px;
+}
+
+.service{
+    position:relative;
+
+    min-height:250px;
+
+    padding:30px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.07),
+            rgba(255,255,255,.025)
+        );
+
+    border:1px solid var(--border);
+
+    overflow:hidden;
+
+    transition:.4s;
+}
+
+.service::before{
+    content:"";
+
+    position:absolute;
+
+    width:160px;
+    height:160px;
+
+    border-radius:50%;
+
+    background:var(--red);
+
+    filter:blur(80px);
+
+    opacity:0;
+
+    right:-80px;
+    bottom:-80px;
+
+    transition:.4s;
+}
+
+.service:hover{
+    transform:translateY(-8px);
+
+    border-color:rgba(255,41,71,.4);
+}
+
+.service:hover::before{
+    opacity:.3;
+}
+
+.service-number{
+    color:#555;
+
+    font-size:10px;
+
+    letter-spacing:2px;
+}
+
+.service-icon{
+    font-size:30px;
+
+    margin:30px 0 25px;
+}
+
+.service h3{
+    font-size:18px;
+
+    margin-bottom:10px;
+}
+
+.service p{
+    color:#777;
+
+    font-size:12px;
+
+    line-height:1.6;
+}
+
+.price{
+    display:inline-block;
+
+    margin-top:18px;
+
+    color:white!important;
+
+    font-weight:700;
+}
+
+
+/* =========================
+   GALLERY
+========================= */
+
+.gallery{
+    display:grid;
+
+    grid-template-columns:
+        repeat(12,1fr);
+
+    gap:10px;
+}
+
+.gallery-item{
+    height:320px;
+
+    position:relative;
+
+    overflow:hidden;
+
+    cursor:pointer;
+
+    border:1px solid #18181e;
+}
+
+.gallery-item:nth-child(1),
+.gallery-item:nth-child(4){
+    grid-column:span 7;
+}
+
+.gallery-item:nth-child(2),
+.gallery-item:nth-child(3),
+.gallery-item:nth-child(5),
+.gallery-item:nth-child(6){
+    grid-column:span 5;
+}
+
+.gallery-item img{
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    transition:.7s;
+}
+
+.gallery-item:hover img{
+    transform:scale(1.08);
+}
+
+.gallery-overlay{
+    position:absolute;
+
+    inset:0;
+
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+
+    padding:20px;
+
+    background:linear-gradient(
+        transparent,
+        rgba(0,0,0,.75)
+    );
+
+    opacity:0;
+
+    transition:.3s;
+}
+
+.gallery-item:hover .gallery-overlay{
+    opacity:1;
+}
+
+.gallery-overlay span{
+    font-size:10px;
+
+    letter-spacing:2px;
+}
+
+
+/* =========================
+   ABOUT
+========================= */
+
+.about{
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:15px;
+}
+
+.about-image{
+    min-height:520px;
+
+    background:
+        linear-gradient(
+            rgba(0,0,0,.15),
+            rgba(0,0,0,.55)
+        ),
+        url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1500&q=90")
+        center/cover;
+}
+
+.about-content{
+    padding:45px;
+
+    background:#0d0d12;
+
+    border:1px solid var(--border);
+}
+
+.about-content h3{
+    font-size:30px;
+
+    letter-spacing:-1px;
+
+    margin-bottom:25px;
+}
+
+.about-content p{
+    color:#777;
+
+    font-size:14px;
+
+    line-height:1.9;
+}
+
+.features{
+    margin-top:35px;
+}
+
+.feature{
+    display:flex;
+    gap:15px;
+
+    padding:18px 0;
+
+    border-bottom:1px solid #222;
+}
+
+.feature-icon{
+    color:var(--red);
+}
+
+.feature strong{
+    display:block;
+
+    font-size:13px;
+}
+
+.feature span{
+    display:block;
+
+    margin-top:5px;
+
+    color:#666;
+
+    font-size:11px;
+}
+
+
+/* =========================
+   QUOTES
+========================= */
+
+.quote-section{
+    position:relative;
+
+    text-align:center;
+
+    padding:150px 20px;
+
+    overflow:hidden;
+}
+
+.quote-section::before{
+    content:"";
+
+    position:absolute;
+
+    width:600px;
+    height:600px;
+
+    border-radius:50%;
+
+    background:var(--purple);
+
+    filter:blur(160px);
+
+    opacity:.12;
+
+    left:50%;
+    top:50%;
+
+    transform:translate(-50%,-50%);
+}
+
+.quote{
+    position:relative;
+
+    max-width:900px;
+
+    margin:auto;
+
+    font-size:clamp(30px,5vw,60px);
+
+    line-height:1.05;
+
+    letter-spacing:-3px;
+
+    font-weight:800;
+}
+
+.quote span{
+    display:block;
+
+    margin-top:25px;
+
+    color:#555;
+
+    font-size:10px;
+
+    letter-spacing:4px;
+}
+
+
+/* =========================
+   REVIEWS
+========================= */
+
+.reviews{
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:12px;
+}
+
+.review{
+    padding:30px;
+
+    min-height:230px;
+
+    background:#0d0d12;
+
+    border:1px solid var(--border);
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:space-between;
+
+    transition:.3s;
+}
+
+.review:hover{
+    transform:translateY(-6px);
+
+    border-color:rgba(71,119,255,.45);
+}
+
+.stars{
+    color:#ffcc45;
+
+    letter-spacing:3px;
+
+    margin-bottom:25px;
+}
+
+.review p{
+    color:#ccc;
+
+    font-size:14px;
+
+    line-height:1.7;
+}
+
+.author{
+    color:#555;
+
+    font-size:9px;
+
+    letter-spacing:2px;
+}
+
+
+/* =========================
+   CALCULATOR
+========================= */
+
+.calculator-section{
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,41,71,.07),
+            rgba(71,119,255,.07)
+        );
+
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+}
+
+.calculator{
+    display:grid;
+
+    grid-template-columns:1.2fr .8fr;
+
+    gap:15px;
+}
+
+.calculator-box{
+    padding:35px;
+
+    background:#0d0d12;
+
+    border:1px solid var(--border);
+}
+
+.option{
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:15px;
+
+    padding:17px 0;
+
+    border-bottom:1px solid #202025;
+}
+
+.option-left{
+    display:flex;
+    align-items:center;
+
+    gap:12px;
+}
+
+.option input{
+    width:18px;
+    height:18px;
+
+    accent-color:var(--red);
+}
+
+.option label{
+    font-size:13px;
+
+    cursor:pointer;
+}
+
+.option-price{
+    color:#777;
+
+    font-size:11px;
+}
+
+.total-box{
+    padding:35px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #15151d,
+            #0b0b10
+        );
+
+    border:1px solid var(--border);
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:space-between;
+}
+
+.total-label{
+    color:#666;
+
+    font-size:10px;
+
+    letter-spacing:3px;
+}
+
+.total{
+    margin:20px 0;
+
+    font-size:55px;
+
+    font-weight:900;
+
+    letter-spacing:-4px;
+}
+
+.total small{
+    font-size:16px;
+
+    color:#777;
+
+    letter-spacing:0;
+}
+
+.telegram-btn{
+    width:100%;
+
+    padding:17px;
+
+    border:0;
+
+    background:var(--red);
+
+    color:white;
+
+    font-size:11px;
+
+    font-weight:800;
+
+    transition:.3s;
+}
+
+.telegram-btn:hover{
+    background:#ff4761;
+
+    transform:translateY(-3px);
+
+    box-shadow:0 15px 40px rgba(255,41,71,.2);
+}
+
+.selected-text{
+    color:#666;
+
+    font-size:11px;
+
+    line-height:1.6;
+
+    margin-bottom:20px;
+}
+
+
+/* =========================
+   CTA
+========================= */
+
+.cta{
+    text-align:center;
+
+    padding:150px 20px;
+}
+
+.cta h2{
+    max-width:850px;
+
+    margin:auto;
+}
+
+.cta p{
+    color:#777;
+
+    margin:25px 0 30px;
+
+    font-size:13px;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+    padding:30px 0;
+
+    border-top:1px solid var(--border);
+
+    color:#555;
+
+    font-size:10px;
+}
+
+.footer{
+    display:flex;
+
+    justify-content:space-between;
+}
+
+
+/* =========================
+   SIDE MENU
+========================= */
+
+.menu-overlay{
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.65);
+
+    backdrop-filter:blur(5px);
+
+    z-index:4000;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:.3s;
+}
+
+.menu-overlay.active{
+    opacity:1;
+    visibility:visible;
+}
+
+.side-menu{
+    position:absolute;
+
+    right:0;
+    top:0;
+
+    width:min(430px,90%);
+
+    height:100%;
+
+    padding:35px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #15151c,
+            #08080b
+        );
+
+    border-left:1px solid var(--border);
+
+    transform:translateX(100%);
+
+    transition:.4s;
+}
+
+.menu-overlay.active .side-menu{
+    transform:translateX(0);
+}
+
+.menu-close{
+    float:right;
+
+    width:42px;
+    height:42px;
+
+    border:1px solid var(--border);
+
+    background:#111;
+
+    color:white;
+
+    font-size:25px;
+}
+
+.menu-title{
+    clear:both;
+
+    padding-top:70px;
+
+    color:#555;
+
+    font-size:10px;
+
+    letter-spacing:4px;
+}
+
+.menu-list{
+    margin-top:30px;
+}
+
+.menu-list button{
+    width:100%;
+
+    text-align:left;
+
+    padding:22px 0;
+
+    background:none;
+
+    color:white;
+
+    border:0;
+
+    border-bottom:1px solid #222;
+
+    font-size:22px;
+
+    font-weight:700;
+
+    transition:.3s;
+}
+
+.menu-list button:hover{
+    color:var(--red);
+
+    padding-left:10px;
+}
+
+.menu-telegram{
+    position:absolute;
+
+    left:35px;
+    right:35px;
+    bottom:35px;
+
+    padding:17px;
+
+    background:white;
+
+    color:#000;
+
+    text-align:center;
+
+    font-size:11px;
+
+    font-weight:800;
+}
+
+
+/* =========================
+   MODAL
+========================= */
+
+.modal{
+    position:fixed;
+
+    inset:0;
+
+    z-index:5000;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    padding:20px;
+
+    background:rgba(0,0,0,.82);
+
+    backdrop-filter:blur(15px);
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:.3s;
+}
+
+.modal.active{
+    opacity:1;
+    visibility:visible;
+}
+
+.modal-box{
+    width:min(850px,100%);
+
+    max-height:90vh;
+
+    overflow:auto;
+
+    padding:40px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #17171f,
+            #0b0b0f
+        );
+
+    border:1px solid var(--border);
+
+    transform:translateY(30px) scale(.97);
+
+    transition:.35s;
+
+    position:relative;
+}
+
+.modal.active .modal-box{
+    transform:translateY(0) scale(1);
+}
+
+.modal-close{
+    position:absolute;
+
+    top:18px;
+    right:18px;
+
+    width:40px;
+    height:40px;
+
+    background:#111;
+
+    border:1px solid var(--border);
+
+    color:white;
+
+    font-size:22px;
+}
+
+.modal-box h2{
+    font-size:42px;
+
+    margin-bottom:20px;
+}
+
+.modal-box p{
+    color:#888;
+
+    font-size:14px;
+
+    line-height:1.8;
+}
+
+.modal-services{
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:10px;
+
+    margin-top:25px;
+}
+
+.modal-service{
+    padding:18px;
+
+    border:1px solid #25252c;
+
+    background:#0e0e13;
+}
+
+.modal-service strong{
+    display:block;
+
+    font-size:13px;
+
+    margin-bottom:7px;
+}
+
+.modal-service span{
+    color:#777;
+
+    font-size:11px;
+}
+
+
+/* =========================
+   LIGHTBOX
+========================= */
+
+.lightbox{
+    position:fixed;
+
+    inset:0;
+
+    z-index:6000;
+
+    background:rgba(0,0,0,.95);
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    padding:30px;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:.3s;
+}
+
+.lightbox.active{
+    opacity:1;
+    visibility:visible;
+}
+
+.lightbox img{
+    max-width:95%;
+    max-height:90%;
+
+    object-fit:contain;
+}
+
+.lightbox-close{
+    position:absolute;
+
+    right:25px;
+    top:20px;
+
+    background:none;
+
+    border:0;
+
+    color:white;
+
+    font-size:40px;
+}
+
+
+/* =========================
+   REVEAL
+========================= */
+
+.reveal{
+    opacity:0;
+
+    transform:translateY(35px);
+
+    transition:
+        opacity .8s ease,
+        transform .8s ease;
+}
+
+.reveal.visible{
+    opacity:1;
+
+    transform:translateY(0);
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:850px){
+
+    .container{
+        width:calc(100% - 28px);
+    }
+
+    .book-btn{
+        display:none;
+    }
+
+    .hero{
+        min-height:760px;
+    }
+
+    .hero-bg{
+        background:
+            linear-gradient(
+                rgba(5,5,7,.72),
+                rgba(5,5,7,.96)
+            ),
+            url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=90")
+            center/cover;
+    }
+
+    .hero h1{
+        font-size:68px;
+        letter-spacing:-6px;
+    }
+
+    .hero-description{
+        font-size:15px;
+    }
+
+    .hero-stat{
+        display:none;
+    }
+
+    section{
+        padding:80px 0;
+    }
+
+    .section-header{
+        display:block;
+    }
+
+    .section-description{
+        margin-top:20px;
+    }
+
+    .services{
+        grid-template-columns:1fr;
+    }
+
+    .gallery{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .gallery-item,
+    .gallery-item:nth-child(n){
+        grid-column:span 1;
+
+        height:190px;
+    }
+
+    .gallery-item:first-child{
+        grid-column:span 2;
+    }
+
+    .about{
+        grid-template-columns:1fr;
+    }
+
+    .about-image{
+        min-height:350px;
+    }
+
+    .reviews{
+        grid-template-columns:1fr;
+    }
+
+    .calculator{
+        grid-template-columns:1fr;
+    }
+
+    .modal-services{
+        grid-template-columns:1fr;
+    }
+
+    .modal-box{
+        padding:30px 22px;
+    }
+
+    .modal-box h2{
+        font-size:34px;
+    }
+
+    .footer{
+        flex-direction:column;
+
+        gap:10px;
+
+        text-align:center;
+    }
+}
+
+@media(max-width:450px){
+
+    .hero h1{
+        font-size:56px;
+    }
+
+    .hero-actions{
+        flex-direction:column;
+    }
+
+    .btn{
+        width:100%;
+    }
+
+    .gallery{
+        grid-template-columns:1fr;
+    }
+
+    .gallery-item,
+    .gallery-item:nth-child(n),
+    .gallery-item:first-child{
+        grid-column:span 1;
+
+        height:230px;
+    }
+
+    .total{
+        font-size:45px;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- ================= BACKGROUND ================= -->
+
+<div class="background">
+
+    <div class="glow red"></div>
+    <div class="glow blue"></div>
+    <div class="glow purple"></div>
+
+    <div class="grid"></div>
+
+</div>
+
+
+<!-- ================= HEADER ================= -->
+
+<header id="header">
+
+    <div class="container header-inner">
+
+        <a href="#" class="logo">
+            SPEED<span>CHAMPIONS</span>
+        </a>
+
+        <div class="header-right">
+
+            <a
+                href="https://t.me/abuzok3351"
+                target="_blank"
+                class="book-btn"
+            >
+                ЗАПИСАТЬСЯ
+            </a>
+
+            <button
+                class="menu-button"
+                id="openMenu"
+            >
+                ☰
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="hero-bg"></div>
+
+    <div class="container hero-content">
+
+        <div class="hero-label">
+            <i></i>
+            AUTO TUNING · REPAIR · SERVICE
+        </div>
+
+        <h1>
+            SPEED<br>
+            <span>CHAMPIONS</span>
+        </h1>
+
+        <p class="hero-description">
+
+            Ремонт, восстановление, обслуживание
+            и тюнинг автомобилей любого уровня.
+
+            <br><br>
+
+            Работаем с обычными автомобилями,
+            премиальными моделями, повреждёнными
+            машинами и даже <b>утопленниками</b>.
+
+        </p>
+
+        <div class="hero-actions">
+
+            <a
+                href="#calculator"
+                class="btn btn-primary"
+            >
+                Рассчитать стоимость
+            </a>
+
+            <button
+                class="btn btn-dark"
+                onclick="openModal('services')"
+            >
+                Наши услуги
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-stat">
+
+        <small>
+            СТОИМОСТЬ РАБОТ
+        </small>
+
+        <strong>
+            от 100 BYN
+        </strong>
+
+    </div>
+
+
+    <div class="scroll">
+        SCROLL ↓
+    </div>
+
+</section>
+
+
+<!-- ================= SERVICES ================= -->
+
+<section>
+
+    <div class="container">
+
+        <div class="section-header reveal">
+
+            <div>
+
+                <div class="section-label">
+                    01 / SERVICES
+                </div>
+
+                <h2>
+                    Что мы делаем
+                </h2>
+
+            </div>
+
+            <p class="section-description">
+
+                От обычного технического обслуживания
+                до полного восстановления автомобиля
+                после серьёзных повреждений.
+
+            </p>
+
+        </div>
+
+
+        <div class="services reveal">
+
+            <article class="service">
+
+                <span class="service-number">
+                    01
+                </span>
+
+                <div class="service-icon">
+                    🔧
+                </div>
+
+                <h3>
+                    Ремонт
+                </h3>
+
+                <p>
+                    Диагностика и ремонт
+                    основных узлов автомобиля.
+                </p>
+
+                <span class="price">
+                    от 100 BYN
+                </span>
+
+            </article>
+
+
+            <article class="service">
+
+                <span class="service-number">
+                    02
+                </span>
+
+                <div class="service-icon">
+                    🏎️
+                </div>
+
+                <h3>
+                    Тюнинг
+                </h3>
+
+                <p>
+                    Внешний и технический тюнинг
+                    под задачи владельца.
+                </p>
+
+                <span class="price">
+                    от 150 BYN
+                </span>
+
+            </article>
+
+
+            <article class="service">
+
+                <span class="service-number">
+                    03
+                </span>
+
+                <div class="service-icon">
+                    ⚙️
+                </div>
+
+                <h3>
+                    Обслуживание
+                </h3>
+
+                <p>
+                    Плановое обслуживание,
+                    замена расходников и жидкостей.
+                </p>
+
+                <span class="price">
+                    от 100 BYN
+                </span>
+
+            </article>
+
+
+            <article class="service">
+
+                <span class="service-number">
+                    04
+                </span>
+
+                <div class="service-icon">
+                    💥
+                </div>
+
+                <h3>
+                    Восстановление
+                </h3>
+
+                <p>
+                    Работа с повреждёнными
+                    и аварийными автомобилями.
+                </p>
+
+                <span class="price">
+                    от 200 BYN
+                </span>
+
+            </article>
+
+
+            <article class="service">
+
+                <span class="service-number">
+                    05
+                </span>
+
+                <div class="service-icon">
+                    🌊
+                </div>
+
+                <h3>
+                    Утопленники
+                </h3>
+
+                <p>
+                    Диагностика и восстановление
+                    автомобилей после попадания воды.
+                </p>
+
+                <span class="price">
+                    от 250 BYN
+                </span>
+
+            </article>
+
+
+            <article class="service">
+
+                <span class="service-number">
+                    06
+                </span>
+
+                <div class="service-icon">
+                    💎
+                </div>
+
+                <h3>
+                    Люкс автомобили
+                </h3>
+
+                <p>
+                    Работа с премиальными
+                    и спортивными автомобилями.
+                </p>
+
+                <span class="price">
+                    от 150 BYN
+                </span>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= GALLERY ================= -->
+
+<section>
+
+    <div class="container">
+
+        <div class="section-header reveal">
+
+            <div>
+
+                <div class="section-label">
+                    02 / WORK
+                </div>
+
+                <h2>
+                    Наши работы
+                </h2>
+
+            </div>
+
+            <p class="section-description">
+                Несколько примеров автомобилей,
+                которые вдохновляют нас каждый день.
+            </p>
+
+        </div>
+
+
+        <div class="gallery reveal">
+
+            <div class="gallery-item">
+
+                <img src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1500&q=90">
+
+                <div class="gallery-overlay">
+                    <span>SPORT</span>
+                    <span>↗</span>
+                </div>
+
+            </div>
+
+
+            <div class="gallery-item">
+
+                <img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?auto=format&fit=crop&w=1200&q=90">
+
+                <div class="gallery-overlay">
+                    <span>DETAILING</span>
+                    <span>↗</span>
+                </div>
+
+            </div>
+
+
+            <div class="gallery-item">
+
+                <img src="https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?auto=format&fit=crop&w=1200&q=90">
+
+                <div class="gallery-overlay">
+                    <span>PREMIUM</span>
+                    <span>↗</span>
+                </div>
+
+            </div>
+
+
+            <div class="gallery-item">
+
+                <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1500&q=90">
+
+                <div class="gallery-overlay">
+                    <span>TUNING</span>
+                    <span>↗</span>
+                </div>
+
+            </div>
+
+
+            <div class="gallery-item">
+
+                <img src="https://images.unsplash.com/photo-1504215680853-026ed2a45def?auto=format&fit=crop&w=1200&q=90">
+
+                <div class="gallery-overlay">
+                    <span>STYLE</span>
+                    <span>↗</span>
+                </div>
+
+            </div>
+
+
+            <div class="gallery-item">
+
+                <img src="https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1200&q=90">
+
+                <div class="gallery-overlay">
+                    <span>POWER</span>
+                    <span>↗</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ABOUT ================= -->
+
+<section>
+
+    <div class="container about reveal">
+
+        <div class="about-image"></div>
+
+        <div class="about-content">
+
+            <div class="section-label">
+                03 / SPEED CHAMPIONS
+            </div>
+
+            <h3>
+                Автомобиль может быть любым.
+                Подход — только серьёзным.
+            </h3>
+
+            <p>
+                Мы занимаемся ремонтом,
+                восстановлением, техническим
+                обслуживанием и тюнингом автомобилей.
+
+                <br><br>
+
+                Берёмся за сложные случаи,
+                повреждённые автомобили,
+                премиальные модели и машины,
+                которые требуют нестандартного подхода.
+            </p>
+
+
+            <div class="features">
+
+                <div class="feature">
+
+                    <div class="feature-icon">
+                        ◆
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Диагностика
+                        </strong>
+
+                        <span>
+                            Сначала разбираемся в проблеме,
+                            потом предлагаем решение.
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="feature">
+
+                    <div class="feature-icon">
+                        ◆
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Индивидуальный подход
+                        </strong>
+
+                        <span>
+                            Каждый автомобиль получает
+                            свой план работ.
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="feature">
+
+                    <div class="feature-icon">
+                        ◆
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Сложные проекты
+                        </strong>
+
+                        <span>
+                            Повреждённые, редкие
+                            и премиальные автомобили.
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= QUOTE ================= -->
+
+<section class="quote-section">
+
+    <div class="quote reveal">
+
+        «Хороший автомобиль —
+        это не просто транспорт.
+        Это то, как ты себя чувствуешь,
+        когда садишься за руль.»
+
+        <span>
+            SPEED CHAMPIONS
+        </span>
+
+    </div>
+
+</section>
+
+
+<!-- ================= REVIEWS ================= -->
+
+<section>
+
+    <div class="container">
+
+        <div class="section-header reveal">
+
+            <div>
+
+                <div class="section-label">
+                    04 / CLIENTS
+                </div>
+
+                <h2>
+                    Что говорят
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="reviews reveal">
+
+            <article class="review">
+
+                <div>
+
+                    <div class="stars">
+                        ★★★★★
+                    </div>
+
+                    <p>
+                        «Привёз машину после серьёзной
+                        поломки. Всё объяснили, сделали
+                        и постоянно держали в курсе.»
+                    </p>
+
+                </div>
+
+                <div class="author">
+                    КЛИЕНТ · BMW
+                </div>
+
+            </article>
+
+
+            <article class="review">
+
+                <div>
+
+                    <div class="stars">
+                        ★★★★★
+                    </div>
+
+                    <p>
+                        «Отдельное спасибо за тюнинг.
+                        Получилось именно так,
+                        как я хотел.»
+                    </p>
+
+                </div>
+
+                <div class="author">
+                    КЛИЕНТ · MERCEDES
+                </div>
+
+            </article>
+
+
+            <article class="review">
+
+                <div>
+
+                    <div class="stars">
+                        ★★★★★
+                    </div>
+
+                    <p>
+                        «Случай был сложный.
+                        Другие отказались, здесь
+                        взялись и довели до результата.»
+                    </p>
+
+                </div>
+
+                <div class="author">
+                    КЛИЕНТ · AUDI
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CALCULATOR ================= -->
+
+<section
+    class="calculator-section"
+    id="calculator"
+>
+
+    <div class="container">
+
+        <div class="section-header reveal">
+
+            <div>
+
+                <div class="section-label">
+                    05 / CALCULATOR
+                </div>
+
+                <h2>
+                    Рассчитать
+                </h2>
+
+            </div>
+
+            <p class="section-description">
+                Выберите несколько работ —
+                сайт автоматически посчитает
+                предварительную стоимость.
+            </p>
+
+        </div>
+
+
+        <div class="calculator reveal">
+
+
+            <div class="calculator-box">
+
+                <div class="option">
+
+                    <div class="option-left">
+
+                        <input
+                            type="checkbox"
+                            class="service-check"
+                            data-price="100"
+                            data-name="Диагностика"
+                            id="c1"
+                        >
+
+                        <label for="c1">
+                            Диагностика
+                        </label>
+
+                    </div>
+
+                    <span class="option-price">
+                        100 BYN
+                    </span>
+
+                </div>
+
+
+                <div class="option">
+
+                    <div class="option-left">
+
+                        <input
+                            type="checkbox"
+                            class="service-check"
+                            data-price="150"
+                            data-name="Ремонт"
+                            id="c2"
+                        >
+
+                        <label for="c2">
+                            Ремонт
+                        </label>
+
+                    </div>
+
+                    <span class="option-price">
+                        150 BYN
+                    </span>
+
+                </div>
+
+
+                <div class="option">
+
+                    <div class="option-left">
+
+                        <input
+                            type="checkbox"
+                            class="service-check"
+                            data-price="250"
+                            data-name="Тюнинг"
+                            id="c3"
+                        >
+
+                        <label for="c3">
+                            Тюнинг
+                        </label>
+
+                    </div>
+
+                    <span class="option-price">
+                        250 BYN
+                    </span>
+
+                </div>
+
+
+                <div class="option">
+
+                    <div class="option-left">
+
+                        <input
+                            type="checkbox"
+                            class="service-check"
+                            data-price="300"
+                            data-name="Восстановление"
+                            id="c4"
+                        >
+
+                        <label for="c4">
+                            Восстановление
+                        </label>
+
+                    </div>
+
+                    <span class="option-price">
+                        300 BYN
+                    </span>
+
+                </div>
+
+
+                <div class="option">
+
+                    <div class="option-left">
+
+                        <input
+                            type="checkbox"
+                            class="service-check"
+                            data-price="350"
+                            data-name="Работа с утопленником"
+                            id="c5"
+                        >
+
+                        <label for="c5">
+                            Работа с утопленником
+                        </label>
+
+                    </div>
+
+                    <span class="option-price">
+                        350 BYN
+                    </span>
+
+                </div>
+
+
+                <div class="option">
+
+                    <div class="option-left">
+
+                        <input
+                            type="checkbox"
+                            class="service-check"
+                            data-price="200"
+                            data-name="Техническое обслуживание"
+                            id="c6"
+                        >
+
+                        <label for="c6">
+                            Техническое обслуживание
+                        </label>
+
+                    </div>
+
+                    <span class="option-price">
+                        200 BYN
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="total-box">
+
+                <div>
+
+                    <div class="total-label">
+                        ПРЕДВАРИТЕЛЬНАЯ СТОИМОСТЬ
+                    </div>
+
+                    <div class="total">
+                        <span id="total">
+                            0
+                        </span>
+
+                        <small>
+                            BYN
+                        </small>
+                    </div>
+
+                    <div
+                        class="selected-text"
+                        id="selectedText"
+                    >
+                        Выберите необходимые услуги.
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="telegram-btn"
+                    id="sendTelegram"
+                >
+                    ОТПРАВИТЬ ЗАЯВКУ В TELEGRAM →
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CTA ================= -->
+
+<section class="cta">
+
+    <div class="reveal">
+
+        <div class="section-label">
+            06 / CONTACT
+        </div>
+
+        <h2>
+            Есть автомобиль,
+            который нужно вернуть
+            к жизни?
+        </h2>
+
+        <p>
+            Напишите нам. Обсудим задачу
+            и подберём решение.
+        </p>
+
+        <a
+            href="https://t.me/abuzok3351"
+            target="_blank"
+            class="btn btn-primary"
+        >
+            Написать в Telegram →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="container footer">
+
+        <span>
+            © 2026 SPEED CHAMPIONS
+        </span>
+
+        <span>
+            AUTO TUNING · REPAIR · SERVICE
+        </span>
+
+    </div>
+
+</footer>
+
+
+<!-- ================= SIDE MENU ================= -->
+
+<div
+    class="menu-overlay"
+    id="menuOverlay"
+>
+
+    <aside class="side-menu">
+
+        <button
+            class="menu-close"
+            id="closeMenu"
+        >
+            ×
+        </button>
+
+        <div class="menu-title">
+            SPEED CHAMPIONS
+        </div>
+
+
+        <div class="menu-list">
+
+            <button onclick="openModal('about')">
+                О компании →
+            </button>
+
+            <button onclick="openModal('services')">
+                Услуги →
+            </button>
+
+            <button onclick="openModal('prices')">
+                Цены →
+            </button>
+
+            <button onclick="openModal('contacts')">
+                Контакты →
+            </button>
+
+            <button onclick="openModal('calculator')">
+                Калькулятор →
+            </button>
+
+        </div>
+
+
+        <a
+            href="https://t.me/abuzok3351"
+            target="_blank"
+            class="menu-telegram"
+        >
+            TELEGRAM @ABUZOK3351
+        </a>
+
+    </aside>
+
+</div>
+
+
+<!-- ================= MODAL ================= -->
+
+<div
+    class="modal"
+    id="modal"
+>
+
+    <div class="modal-box">
+
+        <button
+            class="modal-close"
+            onclick="closeModal()"
+        >
+            ×
+        </button>
+
+        <div id="modalContent"></div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= LIGHTBOX ================= -->
+
+<div
+    class="lightbox"
+    id="lightbox"
+>
+
+    <button
+        class="lightbox-close"
+        id="lightboxClose"
+    >
+        ×
+    </button>
+
+    <img id="lightboxImage">
+
+</div>
+
+
+<script>
+
+/* =========================
+   HEADER
+========================= */
+
+const header =
+    document.getElementById("header");
+
+window.addEventListener(
+    "scroll",
+    () => {
+
+        if(window.scrollY > 40){
+
+            header.classList.add("scrolled");
+
+        }else{
+
+            header.classList.remove("scrolled");
+
+        }
+
+    }
+);
+
+
+/* =========================
+   SIDE MENU
+========================= */
+
+const menuOverlay =
+    document.getElementById("menuOverlay");
+
+document
+    .getElementById("openMenu")
+    .addEventListener(
+        "click",
+        () => {
+
+            menuOverlay.classList.add("active");
+
+            document.body.style.overflow =
+                "hidden";
+
+        }
+    );
+
+
+document
+    .getElementById("closeMenu")
+    .addEventListener(
+        "click",
+        closeMenu
+    );
+
+
+menuOverlay.addEventListener(
+    "click",
+    event => {
+
+        if(
+            event.target ===
+            menuOverlay
+        ){
+
+            closeMenu();
+
+        }
+
+    }
+);
+
+
+function closeMenu(){
+
+    menuOverlay.classList.remove("active");
+
+    document.body.style.overflow = "";
+
+}
+
+
+/* =========================
+   MODALS
+========================= */
+
+const modal =
+    document.getElementById("modal");
+
+const modalContent =
+    document.getElementById("modalContent");
+
+
+const modalData = {
+
+    about: `
+        <div class="section-label">
+            SPEED CHAMPIONS
+        </div>
+
+        <h2>
+            О компании
+        </h2>
+
+        <p>
+            Speed Champions — автомобильное
+            тюнинг-ателье и сервис, который
+            занимается ремонтом, восстановлением,
+            обслуживанием и тюнингом автомобилей.
+        </p>
+
+        <br>
+
+        <p>
+            Работаем с обычными, премиальными,
+            спортивными, повреждёнными автомобилями
+            и сложными случаями, включая автомобили
+            после попадания воды.
+        </p>
+    `,
+
+    services: `
+        <div class="section-label">
+            01 / SERVICES
+        </div>
+
+        <h2>
+            Услуги
+        </h2>
+
+        <div class="modal-services">
+
+            <div class="modal-service">
+                <strong>Ремонт</strong>
+                <span>от 100 BYN</span>
+            </div>
+
+            <div class="modal-service">
+                <strong>Тюнинг</strong>
+                <span>от 150 BYN</span>
+            </div>
+
+            <div class="modal-service">
+                <strong>Обслуживание</strong>
+                <span>от 100 BYN</span>
+            </div>
+
+            <div class="modal-service">
+                <strong>Восстановление</strong>
+                <span>от 200 BYN</span>
+            </div>
+
+            <div class="modal-service">
+                <strong>Утопленники</strong>
+                <span>от 250 BYN</span>
+            </div>
+
+            <div class="modal-service">
+                <strong>Люкс автомобили</strong>
+                <span>от 150 BYN</span>
+            </div>
+
+        </div>
+    `,
+
+    prices: `
+        <div class="section-label">
+            02 / PRICES
+        </div>
+
+        <h2>
+            Цены
+        </h2>
+
+        <p>
+            Стоимость работ начинается
+            от <strong>100 BYN</strong>.
+        </p>
+
+        <br>
+
+        <p>
+            Точная стоимость зависит от состояния
+            автомобиля, сложности работ,
+            используемых запчастей и материалов.
+        </p>
+
+        <br>
+
+        <a
+            href="#calculator"
+            class="btn btn-primary"
+            onclick="closeModal()"
+        >
+            Открыть калькулятор
+        </a>
+    `,
+
+    contacts: `
+        <div class="section-label">
+            03 / CONTACT
+        </div>
+
+        <h2>
+            Контакты
+        </h2>
+
+        <p>
+            Для записи и консультации
+            напишите нам в Telegram.
+        </p>
+
+        <br>
+
+        <a
+            href="https://t.me/abuzok3351"
+            target="_blank"
+            class="btn btn-primary"
+        >
+            @abuzok3351 →
+        </a>
+    `,
+
+    calculator: `
+        <div class="section-label">
+            04 / CALCULATOR
+        </div>
+
+        <h2>
+            Рассчитать стоимость
+        </h2>
+
+        <p>
+            Выберите несколько услуг
+            в калькуляторе на странице.
+        </p>
+
+        <br>
+
+        <button
+            class="btn btn-primary"
+            onclick="closeModal(); document.getElementById('calculator').scrollIntoView({behavior:'smooth'});"
+        >
+            Перейти к калькулятору
+        </button>
+    `
+
+};
+
+
+function openModal(type){
+
+    closeMenu();
+
+    modalContent.innerHTML =
+        modalData[type];
+
+    modal.classList.add("active");
+
+    document.body.style.overflow =
+        "hidden";
+
+}
+
+
+function closeModal(){
+
+    modal.classList.remove("active");
+
+    document.body.style.overflow = "";
+
+}
+
+
+modal.addEventListener(
+    "click",
+    event => {
+
+        if(event.target === modal){
+
+            closeModal();
+
+        }
+
+    }
+);
+
+
+document.addEventListener(
+    "keydown",
+    event => {
+
+        if(event.key === "Escape"){
+
+            closeModal();
+            closeMenu();
+
+        }
+
+    }
+);
+
+
+/* =========================
+   CALCULATOR
+========================= */
+
+const checks =
+    document.querySelectorAll(
+        ".service-check"
+    );
+
+const total =
+    document.getElementById("total");
+
+const selectedText =
+    document.getElementById(
+        "selectedText"
+    );
+
+
+checks.forEach(check => {
+
+    check.addEventListener(
+        "change",
+        calculate
+    );
+
+});
+
+
+function calculate(){
+
+    let sum = 0;
+
+    let names = [];
+
+
+    checks.forEach(check => {
+
+        if(check.checked){
+
+            sum += Number(
+                check.dataset.price
+            );
+
+            names.push(
+                check.dataset.name
+            );
+
+        }
+
+    });
+
+
+    total.textContent = sum;
+
+
+    if(names.length === 0){
+
+        selectedText.textContent =
+            "Выберите необходимые услуги.";
+
+    }else{
+
+        selectedText.textContent =
+            "Выбрано: " +
+            names.join(", ");
+
+    }
+
+}
+
+
+/* =========================
+   TELEGRAM APPLICATION
+========================= */
+
+document
+    .getElementById("sendTelegram")
+    .addEventListener(
+        "click",
+        () => {
+
+            let selected = [];
+
+            let sum = 0;
+
+
+            checks.forEach(check => {
+
+                if(check.checked){
+
+                    selected.push(
+                        check.dataset.name
+                    );
+
+                    sum += Number(
+                        check.dataset.price
+                    );
+
+                }
+
+            });
+
+
+            if(selected.length === 0){
+
+                alert(
+                    "Сначала выберите хотя бы одну услугу."
+                );
+
+                return;
+
+            }
+
+
+            const message =
+                "Здравствуйте! Хочу узнать стоимость работ.%0A%0A" +
+                "Услуги: " +
+                selected.join(", ") +
+                "%0A" +
+                "Предварительная стоимость: " +
+                sum +
+                " BYN";
+
+
+            window.open(
+                "https://t.me/abuzok3351?text=" +
+                message,
+                "_blank"
+            );
+
+        }
+    );
+
+
+/* =========================
+   GALLERY LIGHTBOX
+========================= */
+
+const lightbox =
+    document.getElementById("lightbox");
+
+const lightboxImage =
+    document.getElementById(
+        "lightboxImage"
+    );
+
+
+document
+    .querySelectorAll(".gallery-item img")
+    .forEach(image => {
+
+        image.addEventListener(
+            "click",
+            () => {
+
+                lightboxImage.src =
+                    image.src;
+
+                lightbox.classList.add(
+                    "active"
+                );
+
+                document.body.style.overflow =
+                    "hidden";
+
+            }
+        );
+
+    });
+
+
+document
+    .getElementById("lightboxClose")
+    .addEventListener(
+        "click",
+        closeLightbox
+    );
+
+
+lightbox.addEventListener(
+    "click",
+    event => {
+
+        if(event.target === lightbox){
+
+            closeLightbox();
+
+        }
+
+    }
+);
+
+
+function closeLightbox(){
+
+    lightbox.classList.remove(
+        "active"
+    );
+
+    document.body.style.overflow = "";
+
+}
+
+
+/* =========================
+   SCROLL REVEAL
+========================= */
+
+const observer =
+    new IntersectionObserver(
+        entries => {
+
+            entries.forEach(
+                entry => {
+
+                    if(
+                        entry.isIntersecting
+                    ){
+
+                        entry.target
+                            .classList
+                            .add("visible");
+
+                    }
+
+                }
+            );
+
+        },
+        {
+            threshold:.12
+        }
+    );
+
+
+document
+    .querySelectorAll(".reveal")
+    .forEach(element => {
+
+        observer.observe(element);
+
+    });
+
+</script>
+
+</body>
+</html>
